@@ -1,0 +1,72 @@
+<div class="apple-page">
+  <!-- Hero Section -->
+  <section class="apple-hero">
+    <div class="hero-content">
+      <i class="fab fa-apple apple-big-logo"></i>
+      <h1>Khám Phá Thế Giới Apple</h1>
+      <p>Sản phẩm chính hãng với dịch vụ bảo hành tận tình.</p>
+    </div>
+  </section>
+
+  <!-- Danh mục con (iPhone, iPad, Mac) -->
+  <div class="container apple-segments">
+    <div class="segment-card" [routerLink]="['/products']" [queryParams]="{category: 'Điện Thoại'}">
+      <img src="https://images.unsplash.com/photo-1696446701796-da61225697cc?q=80&w=400&auto=format&fit=crop" alt="iPhone">
+      <h3>iPhone</h3>
+    </div>
+    <div class="segment-card" [routerLink]="['/products']" [queryParams]="{category: 'Apple'}">
+      <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=400&auto=format&fit=crop" alt="iPad">
+      <h3>iPad</h3>
+    </div>
+    <div class="segment-card" [routerLink]="['/products']" [queryParams]="{category: 'Apple'}">
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=400&auto=format&fit=crop" alt="MacBook">
+      <h3>MacBook</h3>
+    </div>
+  </div>
+
+  <!-- Danh sách sản phẩm -->
+  <section class="container apple-products-section">
+    <h2 class="section-title">Các sản phẩm nổi bật</h2>
+    
+    <div class="loading-state" *ngIf="loading">
+      <i class="fas fa-spinner fa-spin"></i> Đang tải dữ liệu...
+    </div>
+
+    <div class="apple-grid" *ngIf="!loading">
+      <div class="apple-card" *ngFor="let p of products" [routerLink]="['/product', generateSlug(p)]">
+        <div class="card-img">
+          <img [src]="p.image" [alt]="p.title">
+          <div class="badge" *ngIf="p.oldPrice">GIÁ TỐT</div>
+        </div>
+        <div class="card-info">
+          <span class="category">{{ p.category }}</span>
+          <h3>{{ p.title }}</h3>
+          <div class="prices">
+            <span class="curr">{{ p.price | currency:'VND' }}</span>
+            <span class="old" *ngIf="p.oldPrice">{{ p.oldPrice | currency:'VND' }}</span>
+          </div>
+          <button class="btn-buy" (click)="addToCart(p, $event)">Thêm vào giỏ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bảo hành Service Section -->
+  <section class="apple-service container">
+    <div class="service-box">
+      <i class="fas fa-shield-alt"></i>
+      <h4>Bảo Hành Chính Hãng</h4>
+      <p>Yên tâm mua sắm với chính sách bảo hành Authorized bởi Apple.</p>
+    </div>
+    <div class="service-box">
+      <i class="fas fa-shipping-fast"></i>
+      <h4>Giao Hàng Siêu Tốc</h4>
+      <p>Miễn phí giao hàng cho đơn hàng Apple trên 5 triệu đồng.</p>
+    </div>
+    <div class="service-box">
+      <i class="fas fa-redo-alt"></i>
+      <h4>Đổi Trả 30 Ngày</h4>
+      <p>Lỗi nhà sản xuất được đổi mới sản phẩm ngay lập tức.</p>
+    </div>
+  </section>
+</div>

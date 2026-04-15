@@ -1,0 +1,208 @@
+.apple-page {
+  background: #fbfbfb;
+
+  .apple-hero {
+    background: linear-gradient(135deg, #111, #333);
+    color: #fff;
+    padding: 80px 20px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+    margin-bottom: 50px;
+
+    .apple-big-logo {
+      font-size: 60px;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #999;
+      font-size: 1.1rem;
+    }
+  }
+
+  .apple-segments {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+
+    .segment-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      width: 250px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      }
+
+      img {
+        width: 100%;
+        height: 150px;
+        object-fit: contain;
+        margin-bottom: 15px;
+      }
+
+      h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1e293b;
+      }
+    }
+  }
+
+  .apple-products-section {
+    padding-bottom: 60px;
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #1a1a1a;
+      position: relative;
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: #000;
+        border-radius: 10px;
+      }
+    }
+
+    .apple-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+
+      @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .apple-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(0,0,0,0.05);
+      transition: all 0.4s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+
+      &:hover {
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        transform: translateY(-5px);
+      }
+
+      .card-img {
+        width: 100%;
+        height: 220px;
+        margin-bottom: 20px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .badge {
+          position: absolute;
+          top: 0;
+          left: 0;
+          background: #000;
+          color: #fff;
+          padding: 5px 12px;
+          border-radius: 8px;
+          font-size: 11px;
+          font-weight: 800;
+        }
+      }
+
+      .card-info {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+
+        .category {
+          color: #999;
+          font-size: 11px;
+          text-transform: uppercase;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+        }
+
+        h3 {
+          font-size: 1.1rem;
+          color: #333;
+          margin: 8px 0 15px 0;
+          font-weight: 800;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          height: 3rem;
+        }
+
+        .prices {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          margin-bottom: 20px;
+          .curr { color: #ff3c00; font-weight: 800; font-size: 1.2rem; }
+          .old { color: #a0a0a0; font-size: 0.9rem; text-decoration: line-through; }
+        }
+
+        .btn-buy {
+          background: #000;
+          color: #fff;
+          border: none;
+          padding: 12px;
+          border-radius: 12px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: transform 0.2s;
+          &:hover { 
+            background: #333;
+            transform: scale(1.02);
+          }
+        }
+      }
+    }
+  }
+
+  .apple-service {
+    display: flex;
+    justify-content: space-around;
+    padding: 60px 0;
+    border-top: 1px solid #eee;
+    text-align: center;
+    flex-wrap: wrap;
+    gap: 30px;
+
+    .service-box {
+      width: 300px;
+      i { font-size: 35px; color: #333; margin-bottom: 20px; }
+      h4 { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+      p { color: #666; line-height: 1.5; }
+    }
+  }
+}

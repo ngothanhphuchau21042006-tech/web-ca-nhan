@@ -1,0 +1,107 @@
+<div class="home-premium-wrapper">
+  <!-- Immersive Hero Section -->
+  <section class="premium-hero">
+    <div class="hero-bg-video">
+       <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=2000&auto=format&fit=crop" alt="Hero Background">
+    </div>
+    <div class="hero-overlay"></div>
+    
+    <div class="container hero-content">
+      <div class="glass-card">
+        <div class="glass-badge">Bộ Sưu Tập Độc Quyền</div>
+        <h1 class="gradient-text">Định Hình Tương Lai<br>Hiện Tại Của Bạn</h1>
+        <p>Khám phá hệ sinh thái sản phẩm công nghệ thượng lưu. Tinh tế trong từng đường nét thiết kế, sức mạnh bứt phá mọi giới hạn.</p>
+        <div class="hero-actions">
+          <button class="btn-primary-glow" routerLink="/products">Mua Sắm Ngay <i class="fas fa-arrow-right"></i></button>
+          <button class="btn-outline-glass">Tìm Hiểu Thêm</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Highlights -->
+  <section class="features-bar">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="f-icon"><i class="fas fa-truck-fast"></i></div>
+          <div class="f-text">
+            <h4>Giao siêu tốc 2H</h4>
+            <span>Tại trung tâm thành phố</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="f-icon"><i class="fas fa-shield-halved"></i></div>
+          <div class="f-text">
+            <h4>Bảo hành 2 năm</h4>
+            <span>1 đổi 1 trong 30 ngày</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="f-icon"><i class="fas fa-headset"></i></div>
+          <div class="f-text">
+            <h4>Hỗ trợ VIP 24/7</h4>
+            <span>Chăm sóc khách hàng đặc quyền</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="f-icon"><i class="fas fa-credit-card"></i></div>
+          <div class="f-text">
+            <h4>Trả góp 0%</h4>
+            <span>Thủ tục siêu tốc 5 phút</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Section 1: MongoDB New Arrivals -->
+  <section class="product-showcase new-arrivals pt-4">
+    <div class="container">
+      <div class="showcase-header text-center">
+        <span class="subtitle">BỘ SƯU TẬP MỚI</span>
+        <h2>Công Nghệ Tiên Phong</h2>
+        <div class="accent-line"></div>
+      </div>
+      
+      <!-- Component danh sách hiển thị dữ liệu MongoDB -->
+      <app-course-list 
+        title="" 
+        [items]="newArrivals">
+      </app-course-list>
+    </div>
+  </section>
+
+  <!-- Mid Promotional Banner -->
+  <section class="promo-mid-banner">
+    <div class="container">
+      <div class="promo-box">
+        <div class="promo-content">
+          <h3>Hệ Sinh Thái Hoàn Mỹ</h3>
+          <p>Kết nối liền mạch, đa nhiệm đỉnh cao. Giảm trực tiếp 15% khi sở hữu Combo Thiết bị thông minh.</p>
+          <button class="btn-white">Nhận Ưu Đãi</button>
+        </div>
+        <div class="promo-image">
+          <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=1200&auto=format&fit=crop" alt="Apple Ecosystem">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Section 2: MongoDB Sale Items -->
+  <section class="product-showcase sale-items pb-5">
+    <div class="container">
+      <div class="showcase-header text-center">
+        <span class="subtitle text-danger">NGÀY HỘI TRỢ GIÁ</span>
+        <h2>Siêu Deal Không Tưởng</h2>
+        <div class="accent-line danger-line"></div>
+      </div>
+
+      <!-- Component danh sách hiển thị dữ liệu MongoDB giảm giá -->
+      <app-course-list 
+        title="" 
+        [items]="saleItems">
+      </app-course-list>
+    </div>
+  </section>
+</div>

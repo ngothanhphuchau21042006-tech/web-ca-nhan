@@ -1,0 +1,25 @@
+<div class="card-item" [class.on-sale]="data.oldPrice">
+  <div class="image-box" [routerLink]="['/product', generateSlug(data)]">
+    <img [src]="data.img || data.image || 'https://via.placeholder.com/300?text=No+Image'" [alt]="data.title">
+    <span class="badge" *ngIf="data.oldPrice">GIẢM GIÁ</span>
+  </div>
+  
+  <div class="content">
+    <div class="meta-row">
+      <span class="brand">{{ data.brand || 'VISIONARY' }}</span>
+      <span class="category">{{ data.category || 'Công nghệ' }}</span>
+      <span class="sold-count"><i class="fas fa-fire-alt"></i> {{ data.soldCount || 0 }}</span>
+    </div>
+    <h3 class="title" [routerLink]="['/product', generateSlug(data)]">{{ data.title }}</h3>
+    
+    <div class="price-box">
+      <span class="current-price">{{ data.price | currency:'VND' }}</span>
+      <span class="old-price" *ngIf="data.oldPrice">{{ data.oldPrice | currency:'VND' }}</span>
+    </div>
+    
+    <div class="card-actions">
+      <button class="btn-detail" [routerLink]="['/product', generateSlug(data)]">CHI TIẾT</button>
+      <button class="btn-buy" (click)="addCart()"><i class="fas fa-cart-plus"></i></button>
+    </div>
+  </div>
+</div>

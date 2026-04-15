@@ -1,0 +1,53 @@
+<div class="category-page">
+  <!-- Hero Section -->
+  <section class="category-hero" [ngStyle]="{'background': heroBanner}">
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a routerLink="/">Trang chủ</a> <i class="fas fa-chevron-right"></i> <span>{{ categoryTitle }}</span>
+      </div>
+      <h1>{{ categoryTitle }}</h1>
+      <p>{{ categoryDesc }}</p>
+    </div>
+  </section>
+
+  <section class="container products-section">
+    <div class="section-header">
+      <h2>Sản phẩm nổi bật</h2>
+      <div class="results-count" *ngIf="!loading">{{ products.length }} sản phẩm</div>
+    </div>
+    
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Đang tìm kiếm sản phẩm...</p>
+    </div>
+
+    <div class="no-results" *ngIf="!loading && products.length === 0">
+      <i class="fas fa-search"></i>
+      <p>Hiện tại chúng tôi đang cập nhật sản phẩm cho danh mục này. Hãy quay lại sau nhé!</p>
+      <a routerLink="/products" class="btn-primary">Xem tất cả sản phẩm</a>
+    </div>
+
+    <div class="product-grid" *ngIf="!loading && products.length > 0">
+      <div class="product-card" *ngFor="let p of products" [routerLink]="['/product', generateSlug(p)]">
+        <div class="p-img">
+          <img [src]="p.image" [alt]="p.title">
+          <div class="badge-discount" *ngIf="p.oldPrice && p.oldPrice > p.price">
+             -{{ ((p.oldPrice - p.price) / p.oldPrice * 100) | number: '1.0-0' }}%
+          </div>
+          <div class="badge" *ngIf="p.soldCount > 1000">BÁN CHẠY</div>
+        </div>
+        <div class="p-info">
+          <h3 class="p-title">{{ p.title }}</h3>
+          <div class="p-price">
+            <span class="curr">{{ p.price | currency:'VND' }}</span>
+            <span class="old" *ngIf="p.oldPrice">{{ p.oldPrice | currency:'VND' }}</span>
+          </div>
+          <div class="p-meta">
+            <span class="sold"><i class="fas fa-shopping-cart"></i> Đã bán {{ p.soldCount || 0 }}</span>
+            <button class="btn-add" (click)="addToCart(p, $event)"><i class="fas fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,11 @@
+<app-header *ngIf="shouldShowHeaderFooter()"></app-header>
+
+<div class="app-layout" [class.no-sidebar]="!shouldShowSidebar()" [class.admin-layout]="!shouldShowHeaderFooter()">
+  <app-sidebar class="app-sidebar" *ngIf="shouldShowSidebar()"></app-sidebar>
+
+  <main class="app-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+<app-footer *ngIf="shouldShowHeaderFooter()"></app-footer>

@@ -1,0 +1,36 @@
+.page-content {
+  padding: 40px 0;
+}
+
+.promo-hero {
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  border-radius: 20px;
+  padding: 60px 40px;
+  text-align: center;
+  color: white;
+  margin-bottom: 50px;
+  box-shadow: 0 10px 30px rgba(239, 68, 68, 0.2);
+
+  .promo-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-weight: 800;
+    font-size: 12px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(5px);
+  }
+
+  h1 {
+    font-size: 40px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+  }
+
+  p {
+    font-size: 18px;
+    opacity: 0.9;
+  }
+}

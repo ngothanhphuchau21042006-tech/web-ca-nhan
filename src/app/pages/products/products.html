@@ -1,0 +1,152 @@
+<div class="products-page">
+  <!-- Page Header -->
+  <div class="page-hero">
+    <div class="hero-content">
+      <h1>📦 TẤT CẢ SẢN PHẨM</h1>
+      <p>Khám phá bộ sưu tập công nghệ mới nhất tại Visionary Tech</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          placeholder="Tìm kiếm sản phẩm, thương hiệu..."
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="applyFilters()"
+        />
+        <button *ngIf="searchQuery" class="clear-search" (click)="searchQuery=''; applyFilters()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="products-layout container">
+    <!-- Filter Sidebar -->
+    <aside class="filter-sidebar" [class.open]="isFilterOpen">
+      <div class="filter-header">
+        <h3>
+          <i class="fas fa-sliders-h"></i> Bộ lọc
+          <span class="filter-badge" *ngIf="activeFilterCount > 0">{{ activeFilterCount }}</span>
+        </h3>
+        <button class="btn-reset" *ngIf="activeFilterCount > 0" (click)="resetFilters()">
+          <i class="fas fa-redo"></i> Xóa lọc
+        </button>
+      </div>
+
+      <!-- Brand Filter -->
+      <div class="filter-group" *ngIf="brands.length > 0">
+        <h4><i class="fas fa-tag"></i> Thương hiệu</h4>
+        <div class="filter-options">
+          <label class="filter-option" [class.active]="selectedBrand === ''">
+            <input type="radio" name="brand" value="" [(ngModel)]="selectedBrand" (change)="applyFilters()">
+            <span class="radio-dot"></span>
+            Tất cả
+          </label>
+          <label class="filter-option" *ngFor="let brand of brands" [class.active]="selectedBrand === brand">
+            <input type="radio" name="brand" [value]="brand" [(ngModel)]="selectedBrand" (change)="applyFilters()">
+            <span class="radio-dot"></span>
+            {{ brand }}
+          </label>
+        </div>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filter-group">
+        <h4><i class="fas fa-money-bill-wave"></i> Khoảng giá</h4>
+        <div class="price-inputs">
+          <input type="number" placeholder="Từ (VNĐ)" [(ngModel)]="minPrice" (ngModelChange)="applyFilters()" min="0">
+          <span class="price-sep">—</span>
+          <input type="number" placeholder="Đến (VNĐ)" [(ngModel)]="maxPrice" (ngModelChange)="applyFilters()" min="0">
+        </div>
+        <div class="quick-price-btns">
+          <button (click)="minPrice=null; maxPrice=5000000; applyFilters()">Dưới 5tr</button>
+          <button (click)="minPrice=5000000; maxPrice=15000000; applyFilters()">5tr–15tr</button>
+          <button (click)="minPrice=15000000; maxPrice=null; applyFilters()">Trên 15tr</button>
+        </div>
+      </div>
+
+      <!-- On Sale Toggle -->
+      <div class="filter-group">
+        <h4><i class="fas fa-percent"></i> Khuyến mãi</h4>
+        <label class="toggle-option" [class.active]="showOnSale">
+          <input type="checkbox" [(ngModel)]="showOnSale" (ngModelChange)="applyFilters()">
+          <span class="toggle-switch"></span>
+          Chỉ hiển thị hàng giảm giá
+        </label>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="products-main">
+
+      <!-- Toolbar -->
+      <div class="products-toolbar">
+        <div class="results-info">
+          <button class="filter-toggle-btn" (click)="toggleFilter()">
+            <i class="fas fa-filter"></i>
+            <span class="filter-badge-sm" *ngIf="activeFilterCount > 0">{{ activeFilterCount }}</span>
+          </button>
+          <span *ngIf="!isLoading">
+            Hiển thị <strong>{{ paginatedProducts.length }}</strong> / <strong>{{ filteredProducts.length }}</strong> sản phẩm
+            <span *ngIf="allProducts.length !== filteredProducts.length" class="filter-notice">
+              (lọc từ {{ allProducts.length }} sản phẩm)
+            </span>
+          </span>
+        </div>
+        <div class="sort-wrap">
+          <label><i class="fas fa-sort"></i> Sắp xếp:</label>
+          <select [(ngModel)]="sortBy" (ngModelChange)="applyFilters()">
+            <option value="newest">Mới nhất</option>
+            <option value="popular">Bán chạy nhất</option>
+            <option value="price-asc">Giá: Thấp → Cao</option>
+            <option value="price-desc">Giá: Cao → Thấp</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div class="loading-grid" *ngIf="isLoading">
+        <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" *ngIf="!isLoading && filteredProducts.length === 0">
+        <div class="empty-icon">🔍</div>
+        <h3>Không tìm thấy sản phẩm nào</h3>
+        <p>Hãy thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
+        <button class="btn-reset-large" (click)="resetFilters()">
+          <i class="fas fa-redo"></i> Xóa bộ lọc
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="products-grid" *ngIf="!isLoading && filteredProducts.length > 0">
+        <app-course-card
+          *ngFor="let product of paginatedProducts"
+          [data]="product">
+        </app-course-card>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" *ngIf="totalPages > 1 && !isLoading">
+        <button class="page-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button
+          class="page-btn"
+          *ngFor="let page of pageNumbers"
+          [class.active]="page === currentPage"
+          (click)="goToPage(page)">
+          {{ page }}
+        </button>
+        <button class="page-btn" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+    </main>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="blog-container">
+
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <article *ngIf="!loading && blog" class="blog-detail-card">
+    <div class="blog-header text-center">
+      <span class="blog-category">Tin Tức Công Nghệ</span>
+      <h1 class="blog-title">{{ blog.title }}</h1>
+      <div class="blog-meta-main">
+        <span class="author"><img src="assets/images/user-placeholder.png" alt="author" class="author-img">{{ blog.author || 'Admin' }}</span>
+        <span class="date"><i class="far fa-calendar-alt"></i> {{ blog.created_at | date:'dd/MM/yyyy' }}</span>
+      </div>
+    </div>
+    
+    <div class="blog-featured-image">
+      <img [src]="blog.image || 'assets/images/placeholder.jpg'" alt="{{blog.title}}" class="img-fluid rounded">
+    </div>
+
+    <div class="blog-content">
+      <p class="blog-excerpt-lead">{{ blog.excerpt }}</p>
+
+      <div class="blog-body" [innerHTML]="blog.content">
+        <!-- InnerHTML for blog content parsing, safe locally -->
+      </div>
+    </div>
+
+    <div class="blog-footer">
+      <div class="social-share">
+        <span>Chia sẻ bài viết: </span>
+        <a href="#" class="share-btn fb"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="share-btn tw"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="share-btn ln"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <a routerLink="/blog" class="back-link"><i class="fas fa-arrow-left"></i> Quay lại danh sách bài viết</a>
+    </div>
+  </article>
+</div>

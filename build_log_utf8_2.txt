@@ -1,0 +1,12 @@
+﻿[33mΓ¥»[39m Building...
+[32mΓ£ö[39m Building...
+[1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mmain-53DQOPVF.js[39m   [2m | [22m[2mmain[22m         [2m | [22m[36m471.85 kB[39m[2m | [22m              [36m108.13 kB[39m
+[32mstyles-KXBPDLOO.css[39m[2m | [22m[2mstyles[22m       [2m | [22m  [36m6.67 kB[39m[2m | [22m              [36m833 bytes[39m
+
+[1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m[1m478.52 kB[22m[2m | [22m              [1m108.96 kB[22m
+
+Application bundle generation complete. [3.056 seconds] - 2026-03-28T05:50:49.308Z
+
+Output location: D:\monthayho\my-academy\dist\my-academy
+

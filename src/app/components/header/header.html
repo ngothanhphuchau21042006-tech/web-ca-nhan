@@ -1,0 +1,90 @@
+<header class="main-header">
+  <div class="container header-inner">
+    <!-- Logo -->
+    <div class="logo">
+      <div class="logo-icon">
+        <i class="fas fa-bolt"></i>
+      </div>
+      <span class="logo-text">PH<b>STORE</b></span>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-menu">
+      <a routerLink="/" routerLinkActive="active" (mouseover)="showName('Trang chủ')" (mouseleave)="clearName()">
+        <i class="fas fa-house"></i> Trang chủ
+      </a>
+      <div class="nav-item-with-dropdown" (mouseenter)="toggleDropdown(true)" (mouseleave)="toggleDropdown(false)">
+        <a routerLink="/products" routerLinkActive="active" (mouseover)="showName('Sản phẩm')"
+          (mouseleave)="clearName()">
+          <i class="fas fa-box-open"></i> Sản phẩm <i class="fas fa-chevron-down mini-icon"></i>
+        </a>
+
+        <!-- Dropdown Danh mục -->
+        <ul class="dropdown-categories" *ngIf="showCategoriesDropdown">
+          <li *ngFor="let cat of categoriesList">
+            <a [routerLink]="['/category', cat.slug]">
+              <i class="fas fa-angle-right"></i> {{ cat.name }}
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <a routerLink="/promotions" (mouseover)="showName('Khuyến mãi')" (mouseleave)="clearName()">
+        <i class="fas fa-tags"></i> Khuyến mãi
+      </a>
+      <a routerLink="/blog" (mouseover)="showName('Tin tức')" (mouseleave)="clearName()">
+        <i class="fas fa-newspaper"></i> Tin tức
+      </a>
+      <a routerLink="/contact" (mouseover)="showName('Liên hệ')" (mouseleave)="clearName()">
+        <i class="fas fa-headset"></i> Liên hệ
+      </a>
+    </nav>
+
+    <!-- Header Actions (Search, Auth) -->
+    <div class="header-actions">
+      <div class="search-box">
+        <input type="text" [(ngModel)]="searchTerm" (keyup.enter)="onSearch()" placeholder="Tìm kiếm sản phẩm...">
+        <button (click)="onSearch()"><i class="fas fa-search"></i></button>
+      </div>
+
+
+      <!-- Giỏ Hàng -->
+      <a routerLink="/cart" class="cart-icon-btn">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </a>
+
+      <div class="auth-buttons" *ngIf="!isLoggedIn">
+        <button class="btn-login" routerLink="/login">
+          <i class="fas fa-user"></i> Đăng nhập
+        </button>
+        <button class="btn-admin" routerLink="/admin">
+          <i class="fas fa-user-shield"></i> Admin
+        </button>
+      </div>
+
+      <div class="user-menu" *ngIf="isLoggedIn">
+        <button class="btn-admin-small" routerLink="/admin" *ngIf="user?.role === 'admin'" title="Trang Quản Trị">
+          <i class="fas fa-user-shield"></i> Admin
+        </button>
+        <a routerLink="/profile" class="user-profile-link" title="Xem trang cá nhân">
+          <img
+            [src]="user?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop'"
+            alt="User Avatar" class="user-avatar">
+          <span class="username">{{ user?.name }}</span>
+        </a>
+        <button class="btn-logout" (click)="onLogout()" title="Đăng xuất">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Hover Indicator -->
+  <div class="hover-indicator" *ngIf="menuName">
+    <div class="container">
+      <span>📌 Đang xem: <b>{{ menuName }}</b></span>
+    </div>
+  </div>
+</header>

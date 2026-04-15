@@ -1,0 +1,33 @@
+﻿--- PRODUCT VARIANT DATA ---
+
+Product: iPhone 15 Pro Titanium 256GB
+Base Price: 28990000
+Storages: ["128GB","256GB","512GB"]
+Colors: ["Titan tß╗▒ nhi├¬n","Titan xanh","Titan ─æen"]
+Variants: []
+Slug: iphone-15-pro-titanium-256gb
+Img: https://images.unsplash.com/photo-1696446701796-da61225697cc?q=80&w=600&auto=format&fit=crop
+
+Product: MacBook Pro M3 Max 14"
+Base Price: 64990000
+Storages: ["16GB/512GB","32GB/1TB"]
+Colors: ["Space Black","Silver"]
+Variants: []
+Slug: macbook-pro-m3-max-14
+Img: https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=600&auto=format&fit=crop
+
+Product: iPad Air M2 11"
+Base Price: 16900000
+Storages: []
+Colors: ["Xanh d╞░╞íng","T├¡m","X├ím"]
+Variants: []
+Slug: ipad-air-m2-11
+Img: https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?q=80&w=600&auto=format&fit=crop
+
+Product: Apple Watch Series 9 GPS
+Base Price: 9900000
+Storages: []
+Colors: ["Midnight","Starlight"]
+Variants: []
+Slug: apple-watch-series-9-gps
+Img: https://images.unsplash.com/photo-1544117518-e796329d4b4a?q=80&w=600&auto=format&fit=crop

@@ -1,0 +1,188 @@
+﻿[33mΓ¥»[39m Building...
+[32mΓ£ö[39m Building...
+Application bundle generation failed. [2.361 seconds] - 2026-03-31T13:40:25.033Z
+
+node.exe : [1m[31m[31mX 
+[41;31m[[41;97mERROR[41;
+31m][0m [1mTS2339: 
+Property 'categories' does 
+not exist on type 
+'Home2'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Users\THIS 
+PC\AppData\Roamin ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: ([1  
+  m[31m[31mX...r-compi   
+ ler][0m:String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+
+    src/app/pages/home2/hom
+e2.html:57:30:
+[37m      57 Γöé         
+<a *ngFor="let cat of 
+[32mcategories[37m"
+         Γò╡               
+                
+[32m~~~~~~~~~~[0m
+
+  Error occurs in the 
+template of component 
+Home2.
+
+    src/app/pages/home2/hom
+e2.ts:12:15:
+[37m      12 Γöé   
+templateUrl: 
+[32m'./home2.html'[37m,
+         Γò╡               
+ [32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERR
+OR[41;31m][0m 
+[1mTS2339: Property 
+'activeCategory' does not 
+exist on type 'Home2'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    src/app/pages/home2/hom
+e2.html:59:27:
+[37m      59 Γöé          
+  [class.active]="[32macti
+veCategory[37m === 
+cat.name"
+         Γò╡               
+             
+[32m~~~~~~~~~~~~~~[0m
+
+  Error occurs in the 
+template of component 
+Home2.
+
+    src/app/pages/home2/hom
+e2.ts:12:15:
+[37m      12 Γöé   
+templateUrl: 
+[32m'./home2.html'[37m,
+         Γò╡               
+ [32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERR
+OR[41;31m][0m 
+[1mTS2339: Property 
+'activeCategory' does not 
+exist on type 'Home2'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    src/app/pages/home2/hom
+e2.html:90:51:
+[37m      90 Γöé ...p 
+nhß║¡t sß║ún phß║⌐m cho 
+danh[32m mß╗Ñc "{{ 
+act[37miveCategory 
+}}"...</p>
+         Γò╡               
+             
+[32m~~~~~~~~~~~~[0m
+
+  Error occurs in the 
+template of component 
+Home2.
+
+    src/app/pages/home2/hom
+e2.ts:12:15:
+[37m      12 Γöé   
+templateUrl: 
+[32m'./home2.html'[37m,
+         Γò╡               
+ [32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERR
+OR[41;31m][0m 
+[1mTS2339: Property 
+'activeCategory' does not 
+exist on type 'Home2'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    src/app/pages/home2/hom
+e2.ts:137:9:
+[37m      137 Γöé     this
+.[32mactiveCategory[37m 
+= category;
+          Γò╡          
+[32m~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERR
+OR[41;31m][0m 
+[1mTS2339: Property 
+'categories' does not 
+exist on type 'Home2'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    src/app/pages/home2/hom
+e2.ts:153:23:
+[37m      153 Γöé     
+const found = this.[32mcat
+egories[37m.find(c => 
+c.name === this.activ...
+          Γò╡              
+          
+[32m~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERR
+OR[41;31m][0m 
+[1mTS7006: Parameter 'c' 
+implicitly has an 'any' 
+type.[0m [1m[35m[plugin 
+angular-compiler][0m
+
+    src/app/pages/home2/hom
+e2.ts:153:39:
+[37m      153 Γöé ...t 
+found = this.categories.fin
+d([32mc[37m => c.name 
+=== this.activeCate...
+          Γò╡              
+                     
+[32m^[0m
+
+
+[31mX [41;31m[[41;97mERR
+OR[41;31m][0m 
+[1mTS2339: Property 
+'activeCategory' does not 
+exist on type 'Home2'.[0m 
+[1m[35m[plugin 
+angular-compiler][0m
+
+    src/app/pages/home2/hom
+e2.ts:153:60:
+[37m      153 Γöé ...ound 
+= this.categories.find(c 
+=> c.name === this.[32mact
+iveCategory[37m);
+          Γò╡              
+                           
+            
+[32m~~~~~~~~~~~~~~[0m
+
+[39m[22m

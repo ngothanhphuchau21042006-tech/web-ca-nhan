@@ -1,0 +1,209 @@
+<div class="profile-container" *ngIf="user">
+  <div class="profile-wrapper">
+    <!-- Header Page -->
+    <div class="profile-header">
+      <h2>Tài Khoản Của Bạn</h2>
+    </div>
+
+    <div class="profile-layout">
+      <!-- Sidebar Profile -->
+      <aside class="profile-sidebar">
+        <div class="profile-user-info">
+          <div class="avatar-wrapper">
+            <img class="avatar-img" [src]="user.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop'" alt="User avatar">
+            <button class="btn-change-avatar">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <path d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+          </div>
+          <h3>{{ user.name }}</h3>
+          <p>{{ user.role === 'admin' ? 'Quản trị viên' : 'Học viên Premium' }}</p>
+        </div>
+        
+        <nav class="profile-menu">
+          <button (click)="setActiveTab('personal')" class="menu-item" [class.active]="activeTab === 'personal'">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            Thông tin cá nhân
+          </button>
+          <button (click)="setActiveTab('orders')" class="menu-item" [class.active]="activeTab === 'orders'">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+            </svg>
+            Lịch sử giao dịch
+          </button>
+          <button class="menu-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Cài đặt chung
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="profile-content">
+        <!-- Personal Info Tab -->
+        <div *ngIf="activeTab === 'personal'">
+          <h3 class="profile-section-title">Thông tin chi tiết</h3>
+          <form class="profile-form">
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label for="full-name">Họ và Tên</label>
+                <input type="text" name="name" [(ngModel)]="editData.name" class="form-control" [readonly]="!isEditing">
+              </div>
+
+              <div class="form-group full-width">
+                <label for="email">Địa chỉ Email</label>
+                <input type="email" name="email" [value]="user.email" class="form-control" readonly>
+                <p class="form-help-text" *ngIf="isEditing" style="font-size: 0.75rem; color: #ef4444; margin-top: 4px;">Email không thể thay đổi.</p>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="phone">Số điện thoại</label>
+                <input type="text" name="phone" [(ngModel)]="editData.phone" class="form-control" [readonly]="!isEditing" placeholder="Chưa cập nhật">
+              </div>
+
+              <div class="form-group full-width">
+                <label for="address">Địa chỉ</label>
+                <input type="text" name="address" [(ngModel)]="editData.address" class="form-control" [readonly]="!isEditing" placeholder="Chưa cập nhật">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-cancel" *ngIf="isEditing" (click)="toggleEdit()">
+                Hủy
+              </button>
+              <button type="button" class="btn-save" *ngIf="!isEditing" (click)="toggleEdit()">
+                Chỉnh sửa thông tin
+              </button>
+              <button type="button" class="btn-save" *ngIf="isEditing" (click)="onSave()">
+                Lưu thay đổi
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Orders Tab -->
+        <div *ngIf="activeTab === 'orders'">
+          <h3 class="profile-section-title">Lịch sử đơn hàng</h3>
+          <div class="order-history">
+            <div *ngIf="orders.length === 0" class="no-orders text-center pb-4">
+              <p>Bạn chưa có đơn hàng nào.</p>
+            </div>
+            
+            <div class="order-list" *ngIf="orders.length > 0">
+              <div class="order-card" *ngFor="let order of orders">
+                <div class="order-header">
+                  <span class="order-id">#{{ order._id.slice(-8) }}</span>
+                  <span class="order-date">{{ order.orderDate | date:'dd/MM/yyyy' }}</span>
+                  <span class="status-badge" [class]="order.status">
+                    {{ order.status === 'completed' ? 'Thành công' : 
+                       order.status === 'cancelled' ? 'Đã hủy' : 
+                       order.status === 'shipping' ? 'Đang giao' : 'Đang xử lý' }}
+                  </span>
+                </div>
+                <div class="order-items">
+                  <div class="item-summary" *ngFor="let item of order.items">
+                    <span class="item-title">{{ item.title }} x{{ item.quantity }}</span>
+                  </div>
+                </div>
+                <div class="order-footer">
+                  <div class="total-info">
+                    <span class="total-label">Tổng tiền:</span>
+                    <span class="total-amount">{{ order.totalAmount | currency:'VND':'symbol' }}</span>
+                  </div>
+                  <div class="order-actions">
+                    <button class="btn-cancel-order" *ngIf="order.status === 'pending'" (click)="onCancelOrder(order._id)">Hủy đơn</button>
+                    <button class="btn-rate" *ngIf="order.status === 'completed'" (click)="openRatingModal(order)">
+                      {{ order.rating ? 'Sửa đánh giá' : 'Đánh giá' }}
+                    </button>
+                    <button class="btn-repurchase" *ngIf="order.status === 'completed' || order.status === 'cancelled'" (click)="onRepurchase(order)">Mua lại</button>
+                    <button class="btn-detail" (click)="selectedOrder = order">Chi tiết</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Detail Modal -->
+          <div class="modal-overlay" *ngIf="selectedOrder" (click)="selectedOrder = null">
+            <div class="modal order-detail-modal" (click)="$event.stopPropagation()">
+              <header class="modal-header">
+                <h3>Chi tiết đơn hàng #{{ selectedOrder._id.slice(-8) }}</h3>
+                <button class="close-btn" (click)="selectedOrder = null">&times;</button>
+              </header>
+              <div class="modal-body">
+                <div class="order-info-meta">
+                  <p><strong>Ngày đặt:</strong> {{ selectedOrder?.orderDate | date:'dd/MM/yyyy HH:mm' }}</p>
+                  <p><strong>Trạng thái:</strong> <span class="status-text" [class]="selectedOrder?.status">{{ selectedOrder?.status }}</span></p>
+                  <p><strong>Địa chỉ:</strong> {{ selectedOrder?.address }}</p>
+                </div>
+                <div class="items-list">
+                  <div class="detail-item" *ngFor="let item of selectedOrder.items">
+                    <div class="item-title-qty">
+                      <span class="name">{{ item.title }}</span>
+                      <span class="qty">x{{ item?.quantity }}</span>
+                    </div>
+                    <span class="price">{{ item?.price | currency:'VND' }}</span>
+                  </div>
+                </div>
+                <div class="detail-total">
+                  <span>Tổng cộng:</span>
+                  <span class="final-price">{{ selectedOrder?.totalAmount | currency:'VND' }}</span>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn-cancel-order" *ngIf="selectedOrder?.status === 'pending'" (click)="onCancelOrder(selectedOrder._id); selectedOrder = null">Hủy đơn</button>
+                <button class="btn-rate" *ngIf="selectedOrder?.status === 'completed'" (click)="openRatingModal(selectedOrder); selectedOrder = null">
+                  {{ selectedOrder?.rating ? 'Sửa đánh giá' : 'Đánh giá' }}
+                </button>
+                <button class="btn-repurchase" *ngIf="selectedOrder?.status === 'completed' || selectedOrder?.status === 'cancelled'" (click)="onRepurchase(selectedOrder); selectedOrder = null">Mua lại</button>
+                <button class="btn-primary" (click)="selectedOrder = null">Đóng</button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Rating Modal -->
+          <div class="modal-overlay" *ngIf="showRatingModal" (click)="showRatingModal = false">
+            <div class="modal rating-modal" (click)="$event.stopPropagation()">
+              <header class="modal-header">
+                <h3>Đánh giá đơn hàng #{{ ratingOrder?._id?.slice(-8) }}</h3>
+                <button class="close-btn" (click)="showRatingModal = false">&times;</button>
+              </header>
+              <div class="modal-body">
+                <div class="rating-stars">
+                  <span *ngFor="let star of [1,2,3,4,5]" 
+                        (click)="ratingValue = star" 
+                        [class.active]="star <= ratingValue"
+                        class="star">★</span>
+                </div>
+                <div class="form-group">
+                  <label>Nhận xét của bạn</label>
+                  <textarea [(ngModel)]="ratingComment" class="form-control" rows="4" placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm..."></textarea>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn-cancel" (click)="showRatingModal = false">Hủy</button>
+                <button class="btn-save" (click)="submitRating()">Gửi đánh giá</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<div class="profile-not-found container" *ngIf="!user">
+  <div class="alert alert-warning text-center mt-5">
+    <h3>Bạn chưa đăng nhập!</h3>
+    <p>Vui lòng đăng nhập để xem thông tin cá nhân.</p>
+    <button routerLink="/login" class="btn-primary mt-3">Đăng nhập ngay</button>
+  </div>
+</div>
+

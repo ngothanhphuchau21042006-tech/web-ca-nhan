@@ -1,0 +1,35 @@
+<div class="blog-container">
+  <div class="page-header text-center">
+    <h1 class="page-title">Tin Tức Kỹ Thuật Số</h1>
+    <p class="page-subtitle">Cập nhật tin tức, thủ thuật và đánh giá sản phẩm công nghệ mới nhất</p>
+  </div>
+
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && blogs.length === 0" class="text-center my-5">
+    <h4>Chưa có bài viết nào.</h4>
+  </div>
+
+  <div class="blog-grid" *ngIf="!loading && blogs.length > 0">
+    <div class="blog-card" *ngFor="let blog of blogs">
+      <div class="blog-image">
+        <img [src]="blog.image || 'assets/images/placeholder.jpg'" alt="{{blog.title}}">
+      </div>
+      <div class="blog-content">
+        <div class="blog-meta">
+          <span class="blog-date"><i class="far fa-calendar-alt"></i> {{ blog.created_at | date:'dd/MM/yyyy' }}</span>
+          <span class="blog-author"><i class="far fa-user"></i> {{ blog.author || 'Admin' }}</span>
+        </div>
+        <h3 class="blog-title">
+          <a [routerLink]="['/blog', blog._id]">{{ blog.title }}</a>
+        </h3>
+        <p class="blog-excerpt">{{ blog.excerpt }}</p>
+        <a [routerLink]="['/blog', blog._id]" class="read-more-btn">Đọc tiếp <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</div>

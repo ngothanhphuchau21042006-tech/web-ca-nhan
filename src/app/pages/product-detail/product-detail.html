@@ -1,0 +1,94 @@
+<div class="product-detail-container container">
+  <!-- Nút Trở Lại -->
+  <button class="btn-back" (click)="goBack()">
+    <i class="fas fa-arrow-left"></i> Quay Loại
+  </button>
+
+  <!-- Trạng thái Đang Tải -->
+  <div class="loading-state" *ngIf="loading">
+    <i class="fas fa-spinner fa-spin"></i> Đang tải dữ liệu sản phẩm...
+  </div>
+
+  <!-- Trạng thái Lỗi -->
+  <div class="error-state" *ngIf="error && !loading">
+    <i class="fas fa-exclamation-triangle"></i> {{ error }}
+  </div>
+
+  <!-- Chi tiết Sản Phẩm -->
+  <div class="product-content" *ngIf="product && !loading">
+    <div class="product-gallery">
+      <img [src]="product.img || product.image || 'https://via.placeholder.com/600?text=No+Image'" [alt]="product.title" class="main-image">
+    </div>
+    
+    <div class="product-info">
+      <span class="product-brand">{{ product.brand || 'VISIONARY' }}</span>
+      <h1 class="product-title">{{ product.title }}</h1>
+      
+      <div class="product-meta">
+        <span class="product-category tag-pill"><i class="fas fa-tag"></i> {{ product.category || 'Công nghệ' }}</span>
+        <span class="product-sold tag-pill"><i class="fas fa-shopping-basket"></i> Đã bán {{ product.soldCount || 0 }}+</span>
+      </div>
+      
+      <div class="product-price">
+        <span class="current-price">{{ displayPrice | currency:'VND' }}</span>
+        <span class="old-price" *ngIf="product.oldPrice">{{ product.oldPrice | currency:'VND' }}</span>
+      </div>
+
+
+      <!-- BIẾN THỂ SẢN PHẨM -->
+      <div class="product-variants-selection">
+        
+        <!-- Chọn Màu sắc -->
+        <div class="variant-group" *ngIf="product.colors && product.colors.length > 0">
+          <label>Màu sắc: <span>{{ selectedColor }}</span></label>
+          <div class="variant-options">
+            <button *ngFor="let color of product.colors" 
+                    [class.active]="selectedColor === color"
+                    (click)="selectColor(color)">
+              {{ color }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Chọn Dung lượng (Storage) -->
+        <div class="variant-group" *ngIf="product.storages && product.storages.length > 0">
+          <label>Dung lượng: <span>{{ selectedStorage }}</span></label>
+          <div class="variant-options">
+            <button *ngFor="let storage of product.storages" 
+                    [class.active]="selectedStorage === storage"
+                    (click)="selectStorage(storage)">
+              {{ storage }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Các biến thể khác (Loại) -->
+        <div class="variant-group" *ngFor="let v of product.variants">
+          <label>{{ v.name }}: <span>{{ selectedVariant[v.name] }}</span></label>
+          <div class="variant-options">
+            <button *ngFor="let opt of v.options" 
+                    [class.active]="selectedVariant[v.name] === opt"
+                    (click)="selectOption(v.name, opt)">
+              {{ opt }}
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="product-description">
+        <h3>Điểm Nổi Bật</h3>
+        <ul>
+          <li>✔️ Cam kết chính hãng 100%</li>
+          <li>✔️ Nhận hàng rồi mới thanh toán</li>
+          <li>✔️ Bảo hành cao cấp lên đến 12 tháng</li>
+        </ul>
+      </div>
+
+      <div class="product-actions">
+        <button class="btn-buy-now"><i class="fas fa-bolt"></i> Mua Ngay</button>
+        <button class="btn-add-cart" (click)="addToCart()"><i class="fas fa-cart-plus"></i> Thêm Vào Giỏ</button>
+      </div>
+    </div>
+  </div>
+</div>

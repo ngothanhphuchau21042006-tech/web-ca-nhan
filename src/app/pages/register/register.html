@@ -1,0 +1,64 @@
+<div class="auth-container register-bg">
+  <div class="auth-overlay"></div>
+  <div class="auth-card">
+    <div class="auth-header">
+      <h2>Tạo Tài Khoản</h2>
+      <p>
+        Đã có tài khoản?
+        <a routerLink="/login" class="auth-link">Đăng nhập ngay</a>
+      </p>
+      <div class="alert alert-danger" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+    </div>
+
+    <form class="auth-form" action="#" method="POST">
+      <div class="form-group-list">
+        <div class="form-group">
+          <input id="full-name" name="fullName" type="text" autocomplete="name" required [(ngModel)]="user.name" class="form-input" placeholder="Họ và Tên">
+        </div>
+        <div class="form-group">
+          <label for="email-address" class="sr-only">Địa chỉ Email</label>
+          <input id="email-address" name="email" type="email" autocomplete="email" required [(ngModel)]="user.email" class="form-input" placeholder="Địa chỉ Email">
+        </div>
+        <div class="form-group">
+          <label for="password" class="sr-only">Mật khẩu</label>
+          <input id="password" name="password" type="password" required [(ngModel)]="user.password" class="form-input" placeholder="Mật khẩu">
+        </div>
+        <div class="form-group">
+          <label for="confirm-password" class="sr-only">Xác nhận mật khẩu</label>
+          <input id="confirm-password" name="confirmPassword" type="password" required class="form-input" placeholder="Xác nhận mật khẩu">
+        </div>
+      </div>
+
+      <div class="terms-group">
+        <input id="terms" name="terms" type="checkbox" required>
+        <label for="terms">
+          Tôi đồng ý với các <a href="#" class="auth-link-underline">Điều khoản dịch vụ</a> và <a href="#" class="auth-link-underline">Chính sách bảo mật</a>
+        </label>
+      </div>
+
+      <button type="button" (click)="onSubmit()" class="btn-primary">
+        <span class="btn-icon">
+          <i class="fas fa-user-plus"></i>
+        </span>
+        Đăng Ký
+      </button>
+      
+      <div class="auth-divider">
+        <span>Hoặc tiếp tục với</span>
+      </div>
+
+      <div class="social-login">
+        <a href="#" class="btn-social">
+          <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
+          Google
+        </a>
+        <a href="#" class="btn-social">
+          <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook">
+          Facebook
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

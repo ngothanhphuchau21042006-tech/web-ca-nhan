@@ -1,0 +1,34 @@
+.app-layout {
+  display: flex;
+  min-height: calc(100vh - 160px); // Trừ đi chiều cao header/footer
+  background: #f8fafc;
+}
+
+.app-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.app-content {
+  flex: 1;
+  padding: 20px;
+  background: #ffffff;
+}
+
+.app-layout.no-sidebar {
+  display: block;
+
+  .app-content {
+    max-width: 100%;
+    padding: 0;
+    background: transparent;
+  }
+}
+
+.app-layout.admin-layout {
+  min-height: 100vh;
+  .app-content {
+    padding: 0;
+  }
+}

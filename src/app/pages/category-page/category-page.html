@@ -1,0 +1,54 @@
+<div class="category-container">
+  <header class="category-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a routerLink="/">Trang chủ</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>{{ translateCategory(categoryName) }}</span>
+      </div>
+      <h1 class="title">{{ translateCategory(categoryName) }}</h1>
+      <p class="subtitle" *ngIf="!loading">{{ products.length }} sản phẩm được tìm thấy</p>
+    </div>
+  </header>
+
+  <div class="container main-content">
+    <div *ngIf="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Đang tải sản phẩm...</p>
+    </div>
+
+    <div *ngIf="!loading && products.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <i class="fas fa-box-open"></i>
+      </div>
+      <h2>Chưa có sản phẩm nào cho danh mục này.</h2>
+      <p>Chúng tôi sẽ cập nhật sản phẩm sớm nhất. Vui lòng quay lại sau!</p>
+      <a routerLink="/" class="btn-home">Quay về trang chủ</a>
+    </div>
+
+    <div *ngIf="!loading && products.length > 0" class="product-grid">
+      <div class="product-card" *ngFor="let p of products" [routerLink]="['/product', generateSlug(p)]">
+        <div class="product-image">
+          <img [src]="p.image || 'https://via.placeholder.com/300?text=Product+Image'" [alt]="p.title">
+          <div class="badge-discount" *ngIf="p.oldPrice && p.oldPrice > p.price">
+            -{{ ((p.oldPrice - p.price) / p.oldPrice * 100) | number: '1.0-0' }}%
+          </div>
+          <div class="add-to-cart-overlay" (click)="$event.stopPropagation(); addToCart(p, $event)">
+            <i class="fas fa-cart-plus"></i> Thêm vào giỏ
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">{{ p.title }}</h3>
+          <div class="product-price">
+            <span class="current-price">{{ p.price | number: '1.0-0' }}đ</span>
+            <span class="old-price" *ngIf="p.oldPrice">{{ p.oldPrice | number: '1.0-0' }}đ</span>
+          </div>
+          <div class="product-meta">
+            <span class="sold" *ngIf="p.soldCount"><i class="fas fa-shopping-bag"></i> Đã bán {{ p.soldCount }}</span>
+            <span class="rating" *ngIf="p.views"><i class="fas fa-eye"></i> {{ p.views }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

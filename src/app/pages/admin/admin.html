@@ -1,0 +1,387 @@
+<div class="admin-container">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-logo">
+      <i class="fas fa-shield-alt"></i> MyAcademy Admin
+    </div>
+    <nav class="admin-nav">
+      <button (click)="setTab('dashboard')" class="nav-item" [class.active]="currentTab === 'dashboard'"><i class="fas fa-chart-line"></i> Dashboard</button>
+      <button (click)="setTab('products')" class="nav-item" [class.active]="currentTab === 'products'"><i class="fas fa-boxes"></i> Sản phẩm</button>
+      <button (click)="setTab('promotions')" class="nav-item" [class.active]="currentTab === 'promotions'"><i class="fas fa-percent"></i> Khuyến mãi</button>
+      <button (click)="setTab('orders')" class="nav-item" [class.active]="currentTab === 'orders'"><i class="fas fa-shopping-cart"></i> Đơn hàng <span class="badge-mini" *ngIf="newOrdersCount > 0">{{ newOrdersCount }}</span></button>
+      <button (click)="setTab('users')" class="nav-item" [class.active]="currentTab === 'users'"><i class="fas fa-users"></i> Người dùng</button>
+      <a routerLink="/" class="nav-item logout"><i class="fas fa-sign-out-alt"></i> Về Website</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-content">
+    
+    <!-- DASHBOARD VIEW -->
+    <div *ngIf="currentTab === 'dashboard'">
+        <header class="admin-header">
+            <h1>Tổng Quan Hệ Thống</h1>
+        </header>
+        
+        <div class="admin-stats">
+          <div class="stat-card">
+            <div class="stat-info">
+              <span class="stat-label">Tổng doanh thu</span>
+              <span class="stat-value">{{ totalRevenue | currency:'VND':'symbol' }}</span>
+            </div>
+            <div class="stat-icon income"><i class="fas fa-wallet"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <span class="stat-label">Sản phẩm</span>
+              <span class="stat-value">{{ products.length }}</span>
+            </div>
+            <div class="stat-icon products"><i class="fas fa-box-open"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <span class="stat-label">Người dùng</span>
+              <span class="stat-value">{{ users.length }}</span>
+            </div>
+            <div class="stat-icon users"><i class="fas fa-users"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <span class="stat-label">Đơn hàng mới</span>
+              <span class="stat-value">{{ newOrdersCount }}</span>
+            </div>
+            <div class="stat-icon orders"><i class="fas fa-shopping-bag"></i></div>
+          </div>
+        </div>
+
+        <div class="admin-recent mt-4">
+            <h3>Đơn hàng gần đây</h3>
+            <table class="recent-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Khách hàng</th>
+                        <th>Ngày</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let order of orders.slice(0, 5)">
+                        <td>#{{ order._id.slice(-6) }}</td>
+                        <td>{{ order.address }}</td>
+                        <td>{{ order.orderDate | date:'short' }}</td>
+                        <td>{{ order.totalAmount | currency:'VND':'symbol' }}</td>
+                        <td><span class="badge" [class]="order.status">{{ order.status }}</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PRODUCTS VIEW -->
+    <div *ngIf="currentTab === 'products'">
+        <div class="flex justify-between items-center mb-4">
+            <h2>Quản Lý Sản Phẩm</h2>
+            <button class="btn-primary" (click)="openProductModal()">Thêm sản phẩm mới</button>
+        </div>
+
+        <div class="admin-card">
+            <table class="recent-table">
+                <thead>
+                    <tr>
+                        <th>Ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Danh mục</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let p of products">
+                        <td><img [src]="p.image" style="width: 50px; border-radius: 4px;"></td>
+                        <td>{{ p.title }}</td>
+                        <td>{{ p.price | currency:'VND' }}</td>
+                        <td>{{ p.category }}</td>
+                        <td>
+                            <button class="btn-icon-blue" (click)="openProductModal(p)"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon-red" (click)="deleteProduct(p._id)"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Product Modal -->
+        <div class="modal-overlay" *ngIf="selectedProduct && currentTab === 'products'">
+            <div class="modal modal-lg">
+                <header class="modal-header">
+                    <h3>{{ selectedProduct._id ? 'Sửa' : 'Thêm' }} Sản Phẩm</h3>
+                    <button class="close-btn" (click)="selectedProduct = null">&times;</button>
+                </header>
+                
+                <div class="modal-body">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Tên sản phẩm</label>
+                            <input [(ngModel)]="selectedProduct.title" class="form-control" placeholder="Ví dụ: iPhone 15 Pro Max">
+                        </div>
+                        <div class="form-group">
+                            <label>Thương hiệu</label>
+                            <input [(ngModel)]="selectedProduct.brand" class="form-control" placeholder="Ví dụ: Apple">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Giá hiện tại (VND)</label>
+                            <input type="number" [(ngModel)]="selectedProduct.price" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Giá cũ (Gạch chân)</label>
+                            <input type="number" [(ngModel)]="selectedProduct.oldPrice" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hình ảnh (URL)</label>
+                        <input [(ngModel)]="selectedProduct.img" class="form-control" placeholder="https://...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Danh mục</label>
+                        <select [(ngModel)]="selectedProduct.category" class="form-control">
+                            <option value="iPhone">iPhone</option>
+                            <option value="Samsung">Samsung</option>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Watch">Watch</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Accessory">Phụ kiện</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mô tả sản phẩm</label>
+                        <textarea [(ngModel)]="selectedProduct.description" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Màu sắc & Bộ nhớ</h4>
+                        <div class="grid-2">
+                            <div class="tag-manager">
+                                <label>Màu sắc</label>
+                                <div class="tag-input-wrapper">
+                                    <input #colorInput (keyup.enter)="addTag('colors', colorInput)" placeholder="Nhấn Enter để thêm">
+                                    <button (click)="addTag('colors', colorInput)">Thêm</button>
+                                </div>
+                                <div class="tags-list">
+                                    <span class="tag" *ngFor="let c of selectedProduct.colors">
+                                        {{ c }} <i class="fas fa-times" (click)="removeTag('colors', c)"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tag-manager">
+                                <label>Dung lượng</label>
+                                <div class="tag-input-wrapper">
+                                    <input #storageInput (keyup.enter)="addTag('storages', storageInput)" placeholder="Nhấn Enter để thêm">
+                                    <button (click)="addTag('storages', storageInput)">Thêm</button>
+                                </div>
+                                <div class="tags-list">
+                                    <span class="tag" *ngFor="let s of selectedProduct.storages">
+                                        {{ s }} <i class="fas fa-times" (click)="removeTag('storages', s)"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="flex justify-between items-center">
+                            <h4>Các biến thể khác</h4>
+                            <button class="btn-sm" (click)="addVariant()"><i class="fas fa-plus"></i> Thêm nhóm</button>
+                        </div>
+                        <div class="variant-groups">
+                            <div class="variant-group-item" *ngFor="let v of selectedProduct.variants; let i = index">
+                                <div class="flex gap-2 mb-2">
+                                    <input [(ngModel)]="v.name" placeholder="Tên nhóm (Vd: Loại hàng)" class="form-control">
+                                    <button class="btn-icon-red" (click)="removeVariant(i)"><i class="fas fa-trash"></i></button>
+                                </div>
+                                <div class="tag-input-wrapper">
+                                    <input #optInput (keyup.enter)="addVariantOption(i, optInput)" placeholder="Thêm tùy chọn (Enter)">
+                                    <button (click)="addVariantOption(i, optInput)">+</button>
+                                </div>
+                                <div class="tags-list">
+                                    <span class="tag blue" *ngFor="let opt of v.options; let j = index">
+                                        {{ opt }} <i class="fas fa-times" (click)="removeVariantOption(i, j)"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn-secondary" (click)="selectedProduct = null">Hủy bỏ</button>
+                    <button class="btn-primary" (click)="saveProduct(selectedProduct)">Cập nhật sản phẩm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROMOTIONS VIEW -->
+    <div *ngIf="currentTab === 'promotions'">
+        <div class="flex justify-between items-center mb-4">
+            <h2>Quản Lý Khuyến Mãi</h2>
+            <button class="btn-primary" (click)="selectedPromotion = { title: '', price: 0, oldPrice: 0, img: '', brand: '' }">Thêm khuyến mãi</button>
+        </div>
+
+        <div class="admin-card">
+            <table class="recent-table">
+                <thead>
+                    <tr>
+                        <th>Ảnh</th>
+                        <th>Tiêu đề</th>
+                        <th>Giá mới</th>
+                        <th>Giá cũ</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let promo of promotions">
+                        <td><img [src]="promo.img" style="width: 50px; border-radius: 4px;"></td>
+                        <td>{{ promo.title }}</td>
+                        <td>{{ promo.price | currency:'VND' }}</td>
+                        <td>{{ promo.oldPrice | currency:'VND' }}</td>
+                        <td>
+                            <button class="btn-icon-blue" (click)="selectedPromotion = { ...promo }"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon-red" (click)="deletePromotion(promo._id)"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Promotion Modal -->
+        <div class="modal-overlay" *ngIf="selectedPromotion">
+            <div class="modal">
+                <h3>{{ selectedPromotion._id ? 'Sửa' : 'Thêm' }} Khuyến Mãi</h3>
+                <div class="form-group">
+                    <label>Tiêu đề</label>
+                    <input [(ngModel)]="selectedPromotion.title" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Hệ điều hành / Thương hiệu</label>
+                    <input [(ngModel)]="selectedPromotion.brand" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Giá mới</label>
+                    <input type="number" [(ngModel)]="selectedPromotion.price" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Giá cũ</label>
+                    <input type="number" [(ngModel)]="selectedPromotion.oldPrice" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Ảnh (URL)</label>
+                    <input [(ngModel)]="selectedPromotion.img" class="form-control">
+                </div>
+                <div class="modal-footer">
+                    <button (click)="selectedPromotion = null">Hủy</button>
+                    <button class="btn-primary" (click)="savePromotion(selectedPromotion)">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDERS VIEW -->
+    <div *ngIf="currentTab === 'orders'">
+        <h2>Quản Lý Đơn Hàng</h2>
+        <div class="admin-card">
+            <table class="recent-table">
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let o of orders">
+                        <td>#{{ o._id.slice(-8) }}</td>
+                        <td>{{ o.orderDate | date:'short' }}</td>
+                        <td>{{ o.totalAmount | currency:'VND' }}</td>
+                        <td>
+                            <select [ngModel]="o.status" (ngModelChange)="updateOrderStatus(o._id, $event)" class="status-select">
+                                <option value="pending" [disabled]="isStatusDisabled(o.status, 'pending')">Chờ xử lý</option>
+                                <option value="shipping" [disabled]="isStatusDisabled(o.status, 'shipping')">Giao hàng</option>
+                                <option value="completed" [disabled]="isStatusDisabled(o.status, 'completed')">Hoàn thành</option>
+                                <option value="cancelled" [disabled]="isStatusDisabled(o.status, 'cancelled')">Hủy đơn</option>
+                            </select>
+                        </td>
+                        <td>
+                            <button class="btn-icon-red" (click)="deleteOrder(o._id)"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- USERS VIEW -->
+    <div *ngIf="currentTab === 'users'">
+        <h2>Quản Lý Người Dùng</h2>
+        <div class="admin-card">
+            <table class="recent-table">
+                <thead>
+                    <tr>
+                        <th>Tên</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let u of users">
+                        <td>{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+                        <td><span class="role-badge" [class]="u.role">{{ u.role }}</span></td>
+                        <td>
+                            <button class="btn-icon-blue" (click)="selectedUser = { ...u }"><i class="fas fa-edit"></i></button>
+                            <button class="btn-icon-red" (click)="deleteUser(u._id)"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- User Modal -->
+        <div class="modal-overlay" *ngIf="selectedUser">
+            <div class="modal">
+                <h3>Sửa Thông Tin Người Dùng</h3>
+                <div class="form-group">
+                    <label>Họ tên</label>
+                    <input [(ngModel)]="selectedUser.name" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input [(ngModel)]="selectedUser.email" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Vai trò</label>
+                    <select [(ngModel)]="selectedUser.role" class="form-control">
+                        <option value="user">User</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button (click)="selectedUser = null">Hủy</button>
+                    <button class="btn-primary" (click)="saveUser(selectedUser)">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  </main>
+</div>

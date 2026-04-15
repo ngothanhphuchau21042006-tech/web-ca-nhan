@@ -1,0 +1,14 @@
+<section class="list-section">
+  <div class="list-header">
+    <h2>{{ title }}</h2>
+    <a href="#" class="view-all">Xem tất cả →</a>
+  </div>
+
+  <div class="list-grid">
+    <!-- Gọi CourseCard nhiều lần qua vòng lặp -->
+    <app-course-card 
+      *ngFor="let product of items" 
+      [data]="product">
+    </app-course-card>
+  </div>
+</section>

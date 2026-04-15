@@ -1,0 +1,319 @@
+<div class="home-version-2">
+  
+  <!-- Banner Slider Toàn Màn Hình -->
+  <section class="slider-hero">
+    
+    <!-- Các slide chứa nội dung -->
+    <div class="slider-track" [style.transform]="'translateX(' + (-currentSlide * 100) + '%)'">
+      <div class="slide" *ngFor="let slide of dataHome.banner" 
+           [style.backgroundImage]="'linear-gradient(135deg, rgba(89, 10, 255, 0.8), rgba(0, 0, 0, 0.6)), url(' + slide.image + ')'">
+        
+        <div class="slide-content container">
+          <div class="badge">{{ slide.badge }}</div>
+          <h1 class="slide-title">{{ slide.title }}</h1>
+          <p class="slide-desc">{{ slide.desc }}</p>
+          <button class="btn-explore" [routerLink]="slide.link">Sở Hữu Ngay <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mũi tên qua Lại (Nav Buttons) -->
+    <button class="nav-btn prev-btn" (click)="prevSlide(); stopSlider(); startSlider()"><i class="fas fa-chevron-left"></i></button>
+    <button class="nav-btn next-btn" (click)="nextSlide(); stopSlider(); startSlider()"><i class="fas fa-chevron-right"></i></button>
+
+    <!-- Các Dấu Chấm dưới chân Banner -->
+    <div class="slider-dots">
+      <span class="dot" 
+            *ngFor="let slide of dataHome.banner; let i = index" 
+            [class.active]="i === currentSlide" 
+            (click)="setSlide(i)">
+      </span>
+    </div>
+  </section>
+
+  <!-- MỤC KHUYẾN MÃI ONLINE (CATEGORY TABS) -->
+  <section class="online-promotion container">
+    <div class="promotion-header">
+      <h2 class="title">Khuyến mãi online</h2>
+    </div>
+
+    <div class="promotion-tabs-container">
+      <div class="flash-sale-badges">
+        <a routerLink="/promotions" class="badge-item red" style="text-decoration: none; cursor: pointer;">
+            <span class="top">FLASH SALE</span>
+            <span class="bottom">GIÁ SỐC</span>
+        </a>
+        <a routerLink="/promotions" class="badge-item green" style="text-decoration: none; cursor: pointer;">
+            <span class="top">GIẢM ĐẾN</span>
+            <span class="bottom">50%+</span>
+        </a>
+        <a routerLink="/promotions" class="badge-item orange" style="text-decoration: none; cursor: pointer;">
+            <span class="top">ONLINE ONLY</span>
+            <span class="bottom">GIẢM ĐẾN 50%</span>
+        </a>
+      </div>
+
+      <div class="tab-list">
+        <a *ngFor="let cat of categories" 
+           [routerLink]="['/category', cat.slug]"
+           [class.active]="activeCategory === cat.name" 
+           class="tab-link-item">
+          {{ cat.name }}
+        </a>
+        <a [routerLink]="['/category', getActiveCategorySlug()]" class="view-all-btn">
+          <span>Xem<br>tất cả</span> 
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="promotion-products-grid" *ngIf="categoryProducts.length > 0">
+        <div class="promo-product-card" *ngFor="let p of categoryProducts" [routerLink]="['/product', generateSlug(p)]">
+            <div class="p-img">
+                <img [src]="p.image" [alt]="p.title">
+                <!-- Tính % giảm giá -->
+                <div class="discount-badge" *ngIf="p.oldPrice && p.oldPrice > p.price">
+                    -{{ ((p.oldPrice - p.price) / p.oldPrice * 100) | number:'1.0-0' }}%
+                </div>
+            </div>
+            <div class="p-info">
+                <h3>{{ p.title }}</h3>
+                <div class="p-price">
+                    <span class="p-current">{{ p.price | currency:'VND' }}</span>
+                    <span class="p-old" *ngIf="p.oldPrice">{{ p.oldPrice | currency:'VND' }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="no-products" *ngIf="categoryProducts.length === 0">
+        <p>Đang cập nhật sản phẩm cho danh mục "{{ activeCategory }}"...</p>
+    </div>
+  </section>
+
+  <!-- MỤC SẢN PHẨM BÁN CHẠY -->
+  <section class="trending-section container">
+    <div class="section-title">
+      <a routerLink="/products" [queryParams]="{ sortBy: 'popular' }" style="text-decoration: none; color: inherit;">
+        <h2>🔥 SẢN PHẨM BÁN CHẠY NHẤT</h2>
+      </a>
+      <a routerLink="/products" [queryParams]="{ sortBy: 'popular' }" class="view-all">Xem tất cả <i class="fas fa-chevron-right"></i></a>
+    </div>
+    
+    <div class="custom-product-layout">
+      <!-- Sản phẩm bán chạy -->
+      <div class="product-highlight-card" 
+           *ngFor="let item of dataHome.bestSellers"> 
+           
+        <div class="img-container">
+          <img [src]="item.image" [alt]="item.title">
+          <div class="discount-tag" *ngIf="item.oldPrice">Giảm Giá</div>
+        </div>
+        <div class="info">
+          <div class="card-meta-row">
+            <span class="brand">{{ item.brand || 'APPLE' }}</span>
+            <span class="category">{{ item.category || 'Công nghệ' }}</span>
+            <span class="sold-count-mini"><i class="fas fa-fire-alt"></i> Đã bán {{ item.soldCount || 0 }}</span>
+          </div>
+          <h3 [routerLink]="['/product', generateSlug(item)]" style="cursor: pointer; transition: 0.3s;">{{ item.title }}</h3>
+          <div class="prices">
+            <span class="curr-price">{{ item.price | currency:'VND' }}</span>
+            <span class="old-price" *ngIf="item.oldPrice">{{ item.oldPrice | currency:'VND' }}</span>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-buy" [routerLink]="['/product', generateSlug(item)]"><i class="fas fa-eye"></i> Chi Tiết</button>
+            <button class="btn-add" (click)="addToCart(item, $event)" title="Thêm vào giỏ"><i class="fas fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC SẢN PHẨM MỚI NHẤT -->
+  <section class="trending-section container" style="margin-top: 30px;">
+    <div class="section-title">
+      <a routerLink="/products" [queryParams]="{ sortBy: 'newest' }" style="text-decoration: none; color: inherit;">
+        <h2>✨ SẢN PHẨM MỚI NHẤT</h2>
+      </a>
+      <a routerLink="/products" [queryParams]="{ sortBy: 'newest' }" class="view-all">Xem tất cả <i class="fas fa-chevron-right"></i></a>
+    </div>
+    
+    <div class="custom-product-layout">
+      <!-- Sản phẩm mới nhất -->
+      <div class="product-highlight-card" 
+           *ngFor="let item of dataHome.newProducts"> 
+           
+        <div class="img-container">
+          <img [src]="item.image" [alt]="item.title">
+          <div class="discount-tag" *ngIf="item.oldPrice" style="background-color: #28a745;">Mới Điểm Nhấn</div>
+        </div>
+        <div class="info">
+          <div class="card-meta-row">
+            <span class="brand">{{ item.brand || 'APPLE' }}</span>
+            <span class="category">{{ item.category || 'Công nghệ' }}</span>
+            <span class="sold-count-mini"><i class="fas fa-fire-alt"></i> Đã bán {{ item.soldCount || 0 }}</span>
+          </div>
+          <h3 [routerLink]="['/product', generateSlug(item)]" style="cursor: pointer; transition: 0.3s;">{{ item.title }}</h3>
+          <div class="prices">
+            <span class="curr-price">{{ item.price | currency:'VND' }}</span>
+            <span class="old-price" *ngIf="item.oldPrice">{{ item.oldPrice | currency:'VND' }}</span>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-buy" [routerLink]="['/product', generateSlug(item)]"><i class="fas fa-eye"></i> Chi Tiết</button>
+            <button class="btn-add" (click)="addToCart(item, $event)" title="Thêm vào giỏ"><i class="fas fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC SẢN PHẨM ƯU ĐÃI (Giảm giá) -->
+  <section class="trending-section container" style="margin-top: 30px;">
+    <div class="section-title">
+      <h2 style="color: #ff3c00;">🎁 ĐANG GIẢM GIÁ KHỦNG</h2>
+      <a routerLink="/promotions" class="view-all">Săn Ưu Đãi <i class="fas fa-chevron-right"></i></a>
+    </div>
+    
+    <div class="custom-product-layout">
+      <!-- Sản phẩm đang có oldPrice (Khuyến mãi) -->
+      <div class="product-highlight-card" 
+           *ngFor="let item of dataHome.promotion"> 
+           
+        <div class="img-container">
+          <img [src]="item.image" [alt]="item.title">
+          <div class="discount-tag" style="background: purple;">HOT DEAL</div>
+        </div>
+        <div class="info">
+          <div class="card-meta-row">
+            <span class="brand">{{ item.brand || 'VISIONARY' }}</span>
+            <span class="category">{{ item.category || 'Ưu đãi' }}</span>
+            <span class="sold-count-mini"><i class="fas fa-gift"></i> Đã bán {{ item.soldCount || 0 }}</span>
+          </div>
+          <h3 [routerLink]="['/product', generateSlug(item)]" style="cursor: pointer; transition: 0.3s;">{{ item.title }}</h3>
+          <div class="prices">
+            <span class="curr-price" style="color: #ff3c00;">{{ item.price | currency:'VND' }}</span>
+            <!-- Chắc chắn những món này có oldPrice nên gạch ngang nó đi -->
+            <span class="old-price" *ngIf="item.oldPrice">{{ item.oldPrice | currency:'VND' }}</span>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-buy" [routerLink]="['/product', generateSlug(item)]"><i class="fas fa-eye"></i> Chi Tiết</button>
+            <button class="btn-add" (click)="addToCart(item, $event)" title="Thêm vào giỏ"><i class="fas fa-cart-plus"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MỤC TẤT CẢ SẢN PHẨM (Dưới cùng) -->
+  <section class="trending-section container" style="margin-top: 30px;">
+    <div class="section-title">
+      <h2>📦 DANH SÁCH TẤT CẢ SẢN PHẨM</h2>
+      <a routerLink="/products" class="view-all">Khám phá toàn bộ <i class="fas fa-chevron-right"></i></a>
+    </div>
+    <div class="custom-product-layout">
+      <div class="product-highlight-card" *ngFor="let item of allProductsInHome">
+        <div class="img-container">
+          <img [src]="item.image || item.img" [alt]="item.title">
+        </div>
+        <div class="info">
+          <div class="card-meta-row">
+            <span class="brand">{{ item.brand }}</span>
+            <span class="category">{{ item.category }}</span>
+          </div>
+          <h3 [routerLink]="['/product', generateSlug(item)]" style="cursor: pointer; transition: 0.3s;">{{ item.title }}</h3>
+          <div class="prices">
+            <span class="curr-price">{{ item.price | currency:'VND' }}</span>
+            <span class="old-price" *ngIf="item.oldPrice">{{ item.oldPrice | currency:'VND' }}</span>
+          </div>
+          <div class="product-card-actions">
+            <button class="btn-buy" [routerLink]="['/product', generateSlug(item)]">Chi tiết</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- THƯƠNG HIỆU NỔI BẬT -->
+  <section class="brands-section container" style="margin-top: 40px; margin-bottom: 20px;">
+    <div class="section-title text-center">
+      <h2>🏢 THƯƠNG HIỆU ĐỐI TÁC</h2>
+      <p>Các nhãn hàng công nghệ uy tín thế giới đồng hành cùng chúng tôi</p>
+    </div>
+    <div class="brands-grid" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+      <div class="brand-card" *ngFor="let brand of dataHome.brand" style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; width: 150px; text-align: center; background: #fff;">
+        <img [src]="brand.logo" [alt]="brand.name" style="width: 100%; height: 60px; object-fit: contain;">
+        <h4 style="margin-top: 10px; font-size: 14px;">{{brand.name}}</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHẦN ĐÁNH GIÁ KHÁCH HÀNG (REVIEWS) -->
+  <section class="reviews-section container">
+    <div class="section-title text-center">
+      <h2>⭐ KHÁCH HÀNG NÓI GÌ VỀ CHÚNG TÔI</h2>
+      <p>Hơn 10,000+ khách hàng đã tin tưởng và sử dụng sản phẩm tại Visionary Tech</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card" *ngFor="let fb of dataHome.feedback" [class.highlight]="fb.rating === 5">
+        <div class="stars">{{ '⭐'.repeat(fb.rating) }}</div>
+        <p class="comment">"{{ fb.comment }}"</p>
+        <div class="customer">
+          <img [src]="fb.avatar || 'https://via.placeholder.com/100'" [alt]="fb.customerName">
+          <div class="cust-info">
+            <h4>{{ fb.customerName }}</h4>
+            <span>Khách hàng</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER KHUYẾN MÃI DƯỚI CÙNG -->
+  <section class="newsletter-section color-pink">
+    <div class="container text-center">
+      <h2>Nhận Đặc Quyền VIP</h2>
+      <p>Đăng ký Email ngay để nhận Voucher giảm 500K cho đơn hàng đầu tiên của bạn.</p>
+      <div class="subscribe-box">
+        <input type="email" placeholder="Nhập Email của bạn...">
+        <button>Đăng ký ngay</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ICON CHAT TƯ VẤN AI (FLOATING) -->
+  <div class="ai-chat-widget" [class.active]="showChat">
+    
+    <!-- Cửa sổ Chat -->
+    <div class="chat-window" *ngIf="showChat">
+      <div class="chat-header">
+        <div class="ai-info">
+          <i class="fas fa-robot"></i>
+          <div>
+            <h4>AI Assistant</h4>
+            <span>Đang trực tuyến</span>
+          </div>
+        </div>
+        <button class="btn-close" (click)="toggleChat()"><i class="fas fa-times"></i></button>
+      </div>
+
+      <div class="chat-body" #chatBody>
+        <div class="message" *ngFor="let msg of chatMessages" [class.user]="msg.role === 'user'">
+          <div class="bubble">{{ msg.text }}</div>
+        </div>
+      </div>
+
+      <div class="chat-footer">
+        <input type="text" [(ngModel)]="userInput" (keyup.enter)="sendMessage()" placeholder="Hỏi AI bất cứ điều gì...">
+        <button (click)="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+
+    <!-- Nút bong bóng chat -->
+    <div class="chat-tooltip" *ngIf="!showChat">Bạn cần tư vấn? AI đang sẵn sàng! 🤖</div>
+    <button class="chat-bubble" (click)="toggleChat()">
+      <i class="fas" [class.fa-robot]="!showChat" [class.fa-times]="showChat"></i>
+      <span class="pulse" *ngIf="!showChat"></span>
+    </button>
+  </div>
+
+</div>
